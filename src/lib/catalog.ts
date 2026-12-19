@@ -1,14 +1,24 @@
 import { CLOCKS, clocksFor, type Clock } from "../data/clocks";
 import { LICENSES, type LicenseId, type LicenseType } from "../data/licenses";
 import { regulatorsFor, type Regulator } from "../data/regulators";
+import {
+  pendingNotesFor,
+  requirementFor,
+  type LicenseRequirement,
+  type PendingNote,
+} from "../data/requirements";
 import { SOURCES, sourceList, type Source } from "../data/sources";
 import { STATES, type StateRecord } from "../data/states";
 
 export interface TimelineRecord {
   state: StateRecord;
   license: LicenseType;
+  licenseRequired: boolean;
+  requirement?: LicenseRequirement;
+  pendingNotes: PendingNote[];
   typicalPublished: boolean;
   typicalLabel: string;
+  clockLabel: string;
   clocks: Clock[];
   regulators: Regulator[];
   sources: Source[];
@@ -21,32 +31,50 @@ export function typicalLabel(clocks: Clock[]): { published: boolean; label: stri
   if (ownClocks.length) {
     return {
       published: false,
-      label: "Typical range unknown — statutory clock cited",
+      label: "Typical range unknown. Statutory clock cited",
     };
   }
   if (clocks.some((c) => c.adjacent)) {
-    return { published: false, label: "Typical range unknown — adjacent clock cited" };
+    return { published: false, label: "Typical range unknown. Adjacent clock cited" };
   }
   return { published: false, label: "Typical range unknown" };
 }
 
 export function recordFor(state: StateRecord, license: LicenseType): TimelineRecord {
   const clocks = clocksFor(state.code, license.id);
-  const { published, label } = typicalLabel(clocks);
+  const requirement = requirementFor(state.code, license.id);
+  const licenseRequired = requirement?.licenseRequired !== false;
+  const pendingNotes = pendingNotesFor(state.code, license.id);
+  const { published, label } = licenseRequired
+    ? typicalLabel(clocks)
+    : { published: true, label: requirement!.label };
   const sourceIds = new Set<string>(["nmls_checklist"]);
   for (const clock of clocks) {
     for (const id of clock.sourceIds) sourceIds.add(id);
+  }
+  if (requirement) {
+    for (const id of requirement.sourceIds) sourceIds.add(id);
+  }
+  for (const note of pendingNotes) {
+    for (const id of note.sourceIds) sourceIds.add(id);
   }
   if (license.id === "mortgage") sourceIds.add("safe_act");
   if (license.id === "money-transmitter") {
     sourceIds.add("csbs_mtma");
     sourceIds.add("csbs_mtma_model");
   }
+  const clockLabel = !licenseRequired
+    ? requirement!.label
+    : (clocks.find((c) => !c.adjacent)?.label ?? clocks[0]?.label ?? "None cited");
   return {
     state,
     license,
+    licenseRequired,
+    requirement,
+    pendingNotes,
     typicalPublished: published,
     typicalLabel: label,
+    clockLabel,
     clocks,
     regulators: regulatorsFor(state.code, license.id),
     sources: sourceList([...sourceIds]),

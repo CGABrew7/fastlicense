@@ -1,23 +1,28 @@
 ---
-import { CLOCKS, clockSources } from '../data/clocks';
+import { clockSources } from '../data/clocks';
 import { LICENSES } from '../data/licenses';
 import { STATES } from '../data/states';
-import { regulatorsFor } from '../data/regulators';
-import { typicalLabel } from '../lib/catalog';
+import { recordFor } from '../lib/catalog';
 
 const pairs = STATES.flatMap((state) =>
   LICENSES.map((license) => {
-    const clocks = CLOCKS.filter((c) => c.state === state.code && c.license === license.id);
-    const typical = typicalLabel(clocks);
+    const record = recordFor(state, license);
+    const clocks = record.clocks;
     return {
       state: state.code,
       stateName: state.name,
       license: license.id,
       licenseName: license.name,
-      typicalLabel: typical.label,
-      typicalPublished: typical.published,
+      typicalLabel: record.typicalLabel,
+      typicalPublished: record.typicalPublished,
+      licenseRequired: record.licenseRequired,
+      requirementSummary: record.requirement?.summary ?? null,
+      pendingNotes: record.pendingNotes.map((note) => ({
+        title: note.title,
+        body: note.body,
+      })),
       page: `/licenses/${license.slug}/${state.slug}/`,
-      regulators: regulatorsFor(state.code, license.id),
+      regulators: record.regulators,
       clocks: clocks.map((c) => ({
         kind: c.kind,
         label: c.label,
@@ -113,7 +118,7 @@ const presets = [
       Extendable: {opening.extendable ? 'yes' : 'not stated'}.
     </p>
     <p class="meta sampler-meta">
-      Source: {opening.sources[0].publisher} — {opening.sources[0].title}
+      Source: {opening.sources[0].publisher}. {opening.sources[0].title}
     </p>
     <div class="sampler-actions">
       <a href={initial.page}>Open the full page</a>
@@ -165,7 +170,11 @@ const presets = [
     const chips = add(out, 'div', 'chip-row');
     const clocks = pair.clocks;
 
-    if (!clocks.length) {
+    if (!pair.licenseRequired) {
+      add(chips, 'span', 'chip chip-live', 'No state license required');
+      add(out, 'h3', null, pair.typicalLabel);
+      add(out, 'p', 'sampler-summary', pair.requirementSummary);
+    } else if (!clocks.length) {
       add(chips, 'span', 'chip chip-quiet', 'Typical range unknown');
       add(out, 'h3', null, pair.typicalLabel);
       add(
@@ -174,6 +183,10 @@ const presets = [
         'sampler-summary',
         'No statutory decision clock and no regulator-published typical wait are on file for this pair. The full page names the regulator desk.',
       );
+      (pair.pendingNotes || []).forEach((note) => {
+        add(out, 'h3', null, note.title);
+        add(out, 'p', 'sampler-summary', note.body);
+      });
     } else {
       clocks.forEach((clock, index) => {
         if (index > 0) add(out, 'hr');
@@ -196,7 +209,7 @@ const presets = [
             out,
             'p',
             'meta sampler-meta',
-            `Source: ${clock.sources[0].publisher} — ${clock.sources[0].title}`,
+            `Source: ${clock.sources[0].publisher}. ${clock.sources[0].title}`,
           );
         }
       });

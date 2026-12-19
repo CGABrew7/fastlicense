@@ -35,7 +35,7 @@ const extraIds =
 ---
 
 <Layout
-  title={`${license.name} timelines — FastLicense`}
+  title={`${license.name} timelines | FastLicense`}
   description={`How long ${license.name.toLowerCase()} licensing takes, by state. Typical ranges stay unknown unless a regulator or statute published them.`}
 >
   <section class="masthead">
@@ -151,7 +151,7 @@ const extraIds =
                   <td>
                     <span class={r.typicalPublished ? 'known' : 'unknown'}>{r.typicalLabel}</span>
                   </td>
-                  <td class="meta">{r.clocks[0]?.label ?? 'None cited'}</td>
+                  <td class="meta">{r.clockLabel}</td>
                 </tr>
               ))
             }
