@@ -78,7 +78,7 @@ const proof = CLOCKS.map((clock) => {
         <li><strong>{pages}</strong><span>state × license pages</span></li>
         <li><strong>{cited}</strong><span>cited clocks in this build</span></li>
         <li><strong>4</strong><span>cores Cornerstone files</span></li>
-        <li><strong>{SITE.accessed}</strong><span>sources accessed</span></li>
+        <li><strong>{SITE.accessed}</strong><span>latest source access</span></li>
       </ul>
     </div>
   </section>
@@ -241,7 +241,7 @@ const proof = CLOCKS.map((clock) => {
           <summary>Why do most state pages leave the typical range blank?</summary>
           <p>
             A typical range is printed only when the regulator publishes one. This build has {cited} clocks
-            with a statute or a regulator-published timeframe, accessed {SITE.accessed}. The other
+            with a statute or a regulator-published timeframe, from sources accessed on or before {SITE.accessed}. The other
             state × license pairs stay blank. The method is written out on the <a href="/methodology/">methods</a> page.
           </p>
         </details>
