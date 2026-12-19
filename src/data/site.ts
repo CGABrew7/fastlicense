@@ -32,5 +32,5 @@ export const SITE = {
     },
   },
   owner: "Cornerstone Licensing",
-  accessed: "2026-08-29",
+  accessed: "2026-12-19",
 } as const;

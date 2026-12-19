@@ -30,7 +30,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete",
     summary:
-      "The banking commissioner must approve or deny a completed money-services application by the 120th day after the completion date. If neither happens, the application is approved and the license takes effect the next business day. The period may be extended for good cause.",
+      "The banking commissioner must approve or deny a completed money-services application by the 120th day after the completion date. If neither happens, the application is approved, and the license takes effect the next business day. The period may be extended for good cause.",
     days: 120,
     clockStarts: "the date the commissioner determines the application is complete",
     deemedApproval: true,
@@ -56,7 +56,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120-day complete-application clock under the Illinois MTMA",
     summary:
-      "205 ILCS 658/5-5 says that once the Secretary determines an original money-transmission application is complete, the Secretary shall approve or deny it within 120 days after the completion date, unless the Secretary extends that period. If neither happens within 120 days or any extension, the application is approved and the license takes effect the next business day. Completeness on its face includes the FBI criminal-background-check response.",
+      "205 ILCS 658/5-5 says that once the Secretary determines an original money-transmission application is complete, the Secretary shall approve or deny it within 120 days after the completion date, unless the Secretary extends that period. If neither happens within 120 days or any extension, the application is approved, and the license takes effect the next business day. Completeness on its face includes the FBI criminal-background-check response.",
     days: 120,
     clockStarts: "the date the Secretary determines the application is complete under 205 ILCS 658/5-5",
     deemedApproval: true,
@@ -69,7 +69,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete",
     summary:
-      "Missouri Revised Statutes section 361.942 requires the director to approve or deny a completed money-transmission application within 120 days of the completion date. If neither happens, the application is approved by operation of law and the license takes effect the next business day. The director may extend the period for good cause.",
+      "Missouri Revised Statutes section 361.942 requires the director to approve or deny a completed money-transmission application within 120 days of the completion date. If neither happens, the application is approved by operation of law, and the license takes effect the next business day. The director may extend the period for good cause.",
     days: 120,
     clockStarts: "the completion date recorded by the Division of Finance",
     deemedApproval: true,
@@ -95,7 +95,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "Ala. Code section 8-7A-8(b) and (c): when the commission determines an original money-transmission application is complete, it must approve or deny within 120 days. If it does neither, the application is approved and the license takes effect the first business day after that period. The commission may extend the period for good cause.",
+      "Ala. Code section 8-7A-8(b) and (c): when the commission determines an original money-transmission application is complete, it must approve or deny within 120 days. If it does neither, the application is approved, and the license takes effect the first business day after that period. The commission may extend the period for good cause.",
     days: 120,
     clockStarts: "the date the commission determines the application is complete",
     deemedApproval: true,
@@ -108,7 +108,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "Alaska Stat. section 06.55.105(b) and (c): when an original money transmission application is complete, the department must approve or deny within 120 days. If it does neither, the application is approved and the license takes effect the first business day after that period. The department may extend the period for good cause.",
+      "Alaska Stat. section 06.55.105(b) and (c): when an original money transmission application is complete, the department must approve or deny within 120 days. If it does neither, the application is approved, and the license takes effect the first business day after that period. The department may extend the period for good cause.",
     days: 120,
     clockStarts: "the date the department determines the application is complete",
     deemedApproval: true,
@@ -121,7 +121,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "A.R.S. section 6-1211(A): the director must approve or deny a complete original money transmission application within 120 days after the completion date. If neither happens, the application is approved and the license takes effect the first business day after that period. The director may extend the period for good cause.",
+      "A.R.S. section 6-1211(A): the director must approve or deny a complete original money transmission application within 120 days after the completion date. If neither happens, the application is approved, and the license takes effect the first business day after that period. The director may extend the period for good cause.",
     days: 120,
     clockStarts: "the completion date noticed by the director",
     deemedApproval: true,
@@ -134,7 +134,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "Ark. Code section 23-55-205(b) and (c): when an original money transmission application is complete, the commissioner must approve or deny within 120 days. If neither happens, the application is deemed approved and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
+      "Ark. Code section 23-55-205(b) and (c): when an original money transmission application is complete, the commissioner must approve or deny within 120 days. If neither happens, the application is deemed approved, and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
     days: 120,
     clockStarts: "the date the commissioner determines the application is complete",
     deemedApproval: true,
@@ -173,7 +173,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "180 days after a complete application (deemed approved if silent, extendable with the applicant's written consent)",
     summary:
-      "Idaho Code section 26-2910(2): the director must approve or deny every original license application within 180 days from the date a complete application is submitted. The period may be extended by the applicant's written consent. If there is no approval, denial, or consent to extend, the application is deemed approved and the license is effective the first day after the period ends.",
+      "Idaho Code section 26-2910(2): the director must approve or deny every original license application within 180 days from the date a complete application is submitted. The period may be extended by the applicant's written consent. If there is no approval, denial, or consent to extend, the application is deemed approved, and the license is effective the first day after the period ends.",
     days: 180,
     clockStarts: "the date a complete application is submitted",
     deemedApproval: true,
@@ -186,7 +186,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "Ind. Code section 28-8-4.1-505(a): the department must approve or deny an original money transmission application not later than 120 days after the completion date. If neither happens, the application is considered approved and the license takes effect the first business day after that period. The director may extend the period for good cause.",
+      "Ind. Code section 28-8-4.1-505(a): the department must approve or deny an original money transmission application not later than 120 days after the completion date. If neither happens, the application is considered approved, and the license takes effect the first business day after that period. The director may extend the period for good cause.",
     days: 120,
     clockStarts: "the completion date determined by the director",
     deemedApproval: true,
@@ -212,7 +212,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "K.S.A. section 9-567(a): the commissioner must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is considered approved and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
+      "K.S.A. section 9-567(a): the commissioner must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is considered approved, and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
     days: 120,
     clockStarts: "the date the commissioner deems the application complete",
     deemedApproval: true,
@@ -238,7 +238,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 calendar days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "La. R.S. section 6:1043(A), as amended by Act 888 of 2026 and effective July 1, 2026: when the commissioner determines an application is complete, the commissioner must approve or deny within 120 calendar days. If neither happens, the application is deemed approved and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
+      "La. R.S. section 6:1043(A), as amended by Act 888 of 2026 and effective July 1, 2026: when the commissioner determines an application is complete, the commissioner must approve or deny within 120 calendar days. If neither happens, the application is deemed approved, and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
     days: 120,
     clockStarts: "the date the commissioner determines the application is complete",
     deemedApproval: true,
@@ -251,7 +251,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "32 M.R.S. section 6091(1): the administrator must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is approved and the license takes effect the first business day after that period. The administrator may extend the application period for good cause.",
+      "32 M.R.S. section 6091(1): the administrator must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is approved, and the license takes effect the first business day after that period. The administrator may extend the application period for good cause.",
     days: 120,
     clockStarts: "the date the administrator determines the application is complete",
     deemedApproval: true,
@@ -290,7 +290,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent)",
     summary:
-      "Minn. Stat. section 53B.40(e): the commissioner must approve or deny the application within 120 days after the date the application is deemed complete. If neither happens, the application is approved and the license takes effect the first business day after that period. Section 53B.40(e) does not state an extension.",
+      "Minn. Stat. section 53B.40(e): the commissioner must approve or deny the application within 120 days after the date the application is deemed complete. If neither happens, the application is approved, and the license takes effect the first business day after that period. Section 53B.40(e) does not state an extension.",
     days: 120,
     clockStarts: "the date the application is deemed complete",
     deemedApproval: true,
@@ -303,7 +303,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "Miss. Code Ann. section 75-16-29(1): the commissioner must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is approved and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
+      "Miss. Code Ann. section 75-16-29(1): the commissioner must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is approved, and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
     days: 120,
     clockStarts: "the date the commissioner determines the application is complete",
     deemedApproval: true,
@@ -329,7 +329,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable by written agreement)",
     summary:
-      "N.H. RSA section 399-G:10(I) and (II): the commissioner must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is approved and the license takes effect the first business day after that period. The commissioner may extend the review period only upon written agreement of the applicant.",
+      "N.H. RSA section 399-G:10(I) and (II): the commissioner must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is approved, and the license takes effect the first business day after that period. The commissioner may extend the review period only upon written agreement of the applicant.",
     days: 120,
     clockStarts: "the date the commissioner determines the application is complete",
     deemedApproval: true,
@@ -355,7 +355,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "N.M. Stat. section 58-32-204(B) and (C): when an original application is complete, the director must approve or deny within 120 days. If neither happens, the application is deemed approved and the license takes effect the first business day after that period. The director may extend the period for good cause.",
+      "N.M. Stat. section 58-32-204(B) and (C): when an original application is complete, the director must approve or deny within 120 days. If neither happens, the application is deemed approved, and the license takes effect the first business day after that period. The director may extend the period for good cause.",
     days: 120,
     clockStarts: "the date the director determines the application is complete",
     deemedApproval: true,
@@ -394,7 +394,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "S.C. Code section 35-11-220(B) and (C): when an original application is complete, the Commissioner must approve or deny within 120 days. If neither happens, the application is considered approved and the license takes effect the first business day after that period. The Commissioner may extend the period for good cause.",
+      "S.C. Code section 35-11-220(B) and (C): when an original application is complete, the Commissioner must approve or deny within 120 days. If neither happens, the application is considered approved, and the license takes effect the first business day after that period. The Commissioner may extend the period for good cause.",
     days: 120,
     clockStarts: "the date the Commissioner determines the application is complete",
     deemedApproval: true,
@@ -407,7 +407,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "S.D.C.L. section 51A-17-64: the director must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is approved and the license takes effect the first business day after that period. The director may extend the application period for good cause.",
+      "S.D.C.L. section 51A-17-64: the director must approve or deny a complete original application within 120 days after the completion date. If neither happens, the application is approved, and the license takes effect the first business day after that period. The director may extend the application period for good cause.",
     days: 120,
     clockStarts: "the date the director determines the application is complete",
     deemedApproval: true,
@@ -420,7 +420,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "180 days after the application is complete (deemed approved if silent, extendable for good cause)",
     summary:
-      "Tenn. Code Ann. section 45-7-115(b) and (c): unless the commissioner extends the period or approves or denies the application within 180 days after determining it complete, the application is approved and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
+      "Tenn. Code Ann. section 45-7-115(b) and (c): unless the commissioner extends the period or approves or denies the application within 180 days after determining it complete, the application is approved, and the license takes effect the first business day after that period. The commissioner may extend the period for good cause.",
     days: 180,
     clockStarts: "the date the commissioner determines the application is complete",
     deemedApproval: true,
@@ -472,7 +472,7 @@ export const CLOCKS: Clock[] = [
     kind: "statutory",
     label: "120 days after a complete application (deemed approved if silent, extendable with the applicant's written consent)",
     summary:
-      "Wyo. Stat. section 40-22-110(b): the commissioner must approve or deny every original license application within 120 days from the date a complete application is submitted. The period may be extended with the applicant's written consent. If there is no approval or denial in the allowed or consented period, the application is deemed approved and the license is effective the first day after that period.",
+      "Wyo. Stat. section 40-22-110(b): the commissioner must approve or deny every original license application within 120 days from the date a complete application is submitted. The period may be extended with the applicant's written consent. If there is no approval or denial in the allowed or consented period, the application is deemed approved, and the license is effective the first day after that period.",
     days: 120,
     clockStarts: "the date a complete application is submitted",
     deemedApproval: true,
