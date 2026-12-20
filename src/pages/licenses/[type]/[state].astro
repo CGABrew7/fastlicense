@@ -25,7 +25,7 @@ const statuteHistory = statuteHistoryForPair(state.code, license.id);
 ---
 
 <Layout
-  title={`${license.name} timeline in ${state.name} — FastLicense`}
+  title={`${license.name} timeline in ${state.name} | FastLicense`}
   description={`${state.name} ${license.name.toLowerCase()} licensing timeline. ${record.typicalLabel}.`}
 >
   <section class="masthead">
@@ -38,7 +38,7 @@ const statuteHistory = statuteHistoryForPair(state.code, license.id);
       <p class="kicker">{state.code} · {license.shortName}</p>
       <h1>{license.name} in {state.name}</h1>
       <p class="lede">
-        Typical processing time:
+        {record.licenseRequired ? 'Typical processing time:' : 'Status:'}
         <span class={record.typicalPublished ? 'known' : 'unknown'}>{record.typicalLabel}</span>
       </p>
     </div>
@@ -48,13 +48,31 @@ const statuteHistory = statuteHistoryForPair(state.code, license.id);
     <div class="wrap prose">
       <h2>What is published</h2>
       {
-        record.clocks.length === 0 && (
+        !record.licenseRequired && record.requirement && (
+          <div class="clock-box">
+            <p class="meta">No state license required</p>
+            <h3>{record.requirement.label}</h3>
+            <p>{record.requirement.summary}</p>
+          </div>
+        )
+      }
+      {
+        record.licenseRequired && record.clocks.length === 0 && (
           <p>
             We did not find a regulator-published typical wait, or a cited statutory decision
             clock, for this pair. The range is unknown. Do not plan a launch date from a vendor
-            week range that is not on the agency’s site.
+            week range that is not on the agency's site.
           </p>
         )
+      }
+      {
+        record.pendingNotes.map((note) => (
+          <div class="clock-box">
+            <p class="meta">Pending law</p>
+            <h3>{note.title}</h3>
+            <p>{note.body}</p>
+          </div>
+        ))
       }
       {
         record.clocks.map((c) => (
