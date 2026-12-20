@@ -53,7 +53,7 @@ const statutePreamble =
               <span class={r.typicalPublished ? 'known' : 'unknown'}>{r.typicalLabel}</span>
             </p>
             <p class="meta" style="margin-top:8px">
-              {r.licenseRequired ? (r.clocks[0]?.label ?? 'No cited clock') : r.clockLabel} · {r.regulators[0]?.name}
+              {r.licenseRequired ? (r.clocks.find((c) => !c.adjacent)?.label ?? r.clocks[0]?.label ?? 'No cited clock') : r.clockLabel} · {r.regulators[0]?.name}
             </p>
           </a>
         ))

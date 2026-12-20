@@ -4,7 +4,7 @@ import SourceList from '../../components/SourceList.astro';
 import { getLicenseBySlug } from '../../data/licenses';
 import { clocksForLicense } from '../../data/clocks';
 import { STATES } from '../../data/states';
-import { recordFor } from '../../lib/catalog';
+import { deemedApprovalCount, nonLicensingCount, recordFor, statutoryClockCount } from '../../lib/catalog';
 import { sourceList } from '../../data/sources';
 import StatuteHistory from '../../components/StatuteHistory.astro';
 import { districtStatuteHistory, USC_TITLES_IN_GLOBAL_LAW } from '../../data/statuteHistory';
@@ -20,6 +20,9 @@ if (!license) throw new Error('Unknown license');
 
 const clocks = clocksForLicense(license.id);
 const rows = STATES.map((s) => recordFor(s, license));
+const statutory = statutoryClockCount(license.id);
+const deemed = deemedApprovalCount(license.id);
+const none = nonLicensingCount(license.id);
 const district = districtStatuteHistory(license.id);
 const uscTitles = USC_TITLES_IN_GLOBAL_LAW.join(', ');
 const districtPreamble =
@@ -56,6 +59,13 @@ const extraIds =
         NMLS is a filing channel for many company licenses in this family ({license.nmlsFamily}). It
         is not a published typical wait.
       </p>
+      <p>
+        This core has {clocks.length} cited clock{clocks.length === 1 ? '' : 's'}, including {statutory} statutory
+        decision clock{statutory === 1 ? '' : 's'} and {deemed} clock{deemed === 1 ? '' : 's'} that {deemed === 1 ? 'treats' : 'treat'} silence as approval.
+        {none
+          ? ` ${none} state${none === 1 ? '' : 's'} ${none === 1 ? 'requires' : 'require'} no state license for this core.`
+          : ' Every state in this core issues a license.'}
+      </p>
       {
         license.id === 'money-transmitter' && (
           <p>
@@ -72,16 +82,18 @@ const extraIds =
           <p>
             The SAFE Act put individual mortgage loan originators on a nationwide system. Company
             lender, broker, and servicer licenses remain state licenses. California DRE publishes a
-            current review window for MLO endorsements; that is adjacent, and labeled as such on
-            the California page. We do not treat it as the company-license typical time.
+            current review window for MLO endorsements, and that window is adjacent and labeled as such on
+            the California page. We do not treat it as the company-license typical time. The California
+            company page also cites the 60-day CRMLA and CFL statutory clock.
           </p>
         )
       }
       {
         license.id === 'collection' && (
           <p>
-            Some states have no statewide collection-agency license. If no application is filed,
-            there is no state processing queue. This page does not decide whether you need a
+            {none} states have no statewide collection-agency license. If no application is filed,
+            there is no state processing queue. Bond-only, notification-only, tax-license, and local-license
+            states are marked on the state pages. This page does not decide whether you need a
             license. For who-must-file questions, use
             <a href="https://licensingmadesimple.com">Licensing Made Simple</a>.
           </p>

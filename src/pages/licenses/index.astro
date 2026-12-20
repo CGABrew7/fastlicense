@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { LICENSES } from '../../data/licenses';
 import { clocksForLicense } from '../../data/clocks';
 import { STATES } from '../../data/states';
+import { deemedApprovalCount, nonLicensingCount, statutoryClockCount } from '../../lib/catalog';
 ---
 
 <Layout
@@ -14,8 +15,8 @@ import { STATES } from '../../data/states';
       <p class="kicker">By license type</p>
       <h1>Four cores, fifty states each.</h1>
       <p class="lede">
-        Open a type for the national picture, then a state for the local clock — or the honest
-        unknown.
+        Open a type for the national picture, then a state for the local clock or the unpublished
+        range.
       </p>
     </div>
   </section>
@@ -25,12 +26,18 @@ import { STATES } from '../../data/states';
       {
         LICENSES.map((l) => {
           const clocks = clocksForLicense(l.id);
+          const statutory = statutoryClockCount(l.id);
+          const deemed = deemedApprovalCount(l.id);
+          const none = nonLicensingCount(l.id);
           return (
             <a class="tile" href={`/licenses/${l.slug}/`} style="margin-bottom:12px">
               <h2>{l.name}</h2>
               <p>{l.summary}</p>
               <p class="meta" style="margin-top:8px">
                 {STATES.length} state pages · {clocks.length} cited clock{clocks.length === 1 ? '' : 's'}
+                {statutory ? ` · ${statutory} statutory` : ''}
+                {deemed ? ` · ${deemed} deemed approved` : ''}
+                {none ? ` · ${none} no state license` : ''}
               </p>
             </a>
           );

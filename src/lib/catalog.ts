@@ -2,6 +2,7 @@ import { CLOCKS, clocksFor, type Clock } from "../data/clocks";
 import { LICENSES, type LicenseId, type LicenseType } from "../data/licenses";
 import { regulatorsFor, type Regulator } from "../data/regulators";
 import {
+  LICENSE_REQUIREMENTS,
   pendingNotesFor,
   requirementFor,
   type LicenseRequirement,
@@ -115,6 +116,30 @@ export function pathsForSitemap(): string[] {
 
 export function citedClockCount() {
   return CLOCKS.length;
+}
+
+export function statutoryClockCount(license?: LicenseId) {
+  return CLOCKS.filter((clock) => clock.kind === "statutory" && (!license || clock.license === license)).length;
+}
+
+export function publishedTypicalCount(license?: LicenseId) {
+  return CLOCKS.filter(
+    (clock) => clock.kind === "published_typical" && (!license || clock.license === license),
+  ).length;
+}
+
+export function deemedApprovalCount(license?: LicenseId) {
+  return CLOCKS.filter((clock) => clock.deemedApproval && (!license || clock.license === license)).length;
+}
+
+export function nonLicensingRequirements(license?: LicenseId) {
+  return LICENSE_REQUIREMENTS.filter(
+    (row) => row.licenseRequired === false && (!license || row.license === license),
+  );
+}
+
+export function nonLicensingCount(license?: LicenseId) {
+  return nonLicensingRequirements(license).length;
 }
 
 export function licenseById(id: LicenseId) {
